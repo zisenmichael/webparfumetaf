@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParfumTaf - Luxury Fragrances</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="#home">
+                        <span class="brand-icon">✨</span>
+                        <span class="brand-text">ParfumTaf</span>
+                    </a>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#products" class="nav-link">Products</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="#cart" class="nav-link cart-link" id="cart-link">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </a>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-background">
+                <div class="hero-overlay"></div>
+                <div class="floating-particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+            </div>
+            <div class="hero-content">
+                <span class="hero-badge">Est. 2024</span>
+                <h1 class="hero-title">Discover Your Signature Scent</h1>
+                <p class="hero-subtitle">Luxury fragrances crafted for the discerning individual</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">
+                        Explore Collection
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <span>Scroll to explore</span>
+                <div class="scroll-indicator"></div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Featured</span>
+                    <h2>Signature Collection</h2>
+                    <p>Explore our curated selection of premium perfumes</p>
+                </div>
+                <div class="products-grid" id="featured-products">
+                    <!-- Products will be loaded here -->
+                </div>
+                <div class="text-center">
+                    <a href="#products" class="btn btn-secondary">
+                        View All Products
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <span class="section-badge">Our Story</span>
+                        <h2>Crafting Luxury Since 2024</h2>
+                        <p>At ParfumTaf, we believe that every individual deserves to express their unique personality through fragrance. Our journey began with a simple belief: scent is the most powerful form of self-expression.</p>
+                        <p>We collaborate with master perfumers from around the world, combining traditional craftsmanship with modern innovation to create scents that captivate and endure.</p>
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">🌿</span>
+                                <h4>Natural Ingredients</h4>
+                                <p>Premium botanicals sourced globally</p>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">⚗️</span>
+                                <h4>Master Crafted</h4>
+                                <p>Expert perfumers with decades of experience</p>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">♻️</span>
+                                <h4>Sustainable</h4>
+                                <p>Eco-friendly production methods</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-wrapper">
+                            <div class="placeholder-image">
+                                <span>🧴</span>
+                                <p>Perfume Workshop</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="products">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Shop</span>
+                    <h2>Our Collection</h2>
+                    <p>Discover our exquisite range of fragrances</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="scent-filter">Scent Family</label>
+                        <select id="scent-filter">
+                            <option value="all">All Scents</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="all-products">
+                    <!-- All products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <button class="close" id="close-modal">&times;</button>
+                <div id="product-details">
+                    <!-- Product details will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Section -->
+        <section id="cart" class="cart hidden">
+            <div class="container">
+                <div class="cart-header">
+                    <h2>Shopping Cart</h2>
+                    <button class="btn-close-cart" onclick="document.getElementById('cart').classList.add('hidden')">
+                        Continue Shopping
+                    </button>
+                </div>
+                <div id="cart-items" class="cart-items-container">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div id="cart-total" class="cart-total">
+                    <!-- Cart total will be shown here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Get in Touch</span>
+                    <h2>Contact Us</h2>
+                    <p>Have questions about our fragrances? We're here to help.</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="product-inquiry">Product Inquiry</option>
+                                    <option value="order-support">Order Support</option>
+                                    <option value="shipping">Shipping Information</option>
+                                    <option value="returns">Returns & Exchanges</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                Send Message
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <div>
+                                <h4>Visit Our Store</h4>
+                                <p>123 Fragrance Street<br>Perfume City, PC 12345<br>United States</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📞</span>
+                            <div>
+                                <h4>Contact Information</h4>
+                                <p>Phone: +1 (555) 123-4567<br>Email: info@parfumtaf.com<br>Hours: Mon-Fri 9AM-6PM EST</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🌐</span>
+                            <div>
+                                <h4>Follow Us</h4>
+                                <div class="social-links">
+                                    <a href="#" class="social-link">Facebook</a>
+                                    <a href="#" class="social-link">Instagram</a>
+                                    <a href="#" class="social-link">Twitter</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>
+                        <span class="brand-icon">✨</span>
+                        ParfumTaf
+                    </h3>
+                    <p>Crafting exquisite fragrances for the discerning individual.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">in</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#products">Eau de Parfum</a></li>
+                        <li><a href="#products">Eau de Toilette</a></li>
+                        <li><a href="#products">Parfum Intense</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get special offers and updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ParfumTaf. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
